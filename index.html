@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Transporte Público Regional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="notificaciones-container"></div>
+
+    <div class="login-wrapper" id="login-box">
+        <div class="login-card">
+            <h2>Control de Acceso</h2>
+            <p class="subtitle">Ingresa con tus credenciales corporativas o ciudadanas.</p>
+            
+            <div class="form-group">
+                <label for="user">Usuario:</label>
+                <input type="text" id="user" placeholder="gerente, funcionario o tu cuenta" onkeydown="redirigirAContraseña(event)">
+            </div>
+            
+            <div class="form-group">
+                <label for="pass">Contraseña:</label>
+                <input type="password" id="pass" placeholder="••••••••">
+            </div>
+            
+            <button class="btn-primary" onclick="login()">Autentificar Usuario</button>
+
+            <div class="divisor-line"></div>
+
+            <h3>Crear una nueva cuenta</h3>
+            <p class="subtitle">Regístrate para interactuar con la plataforma de transportes.</p>
+            
+            <div class="form-group">
+                <label for="reg-user">Nombre de usuario:</label>
+                <input type="text" id="reg-user" placeholder="Ej: juan_perez">
+            </div>
+            
+            <div class="form-group">
+                <label for="reg-pass">Contraseña:</label>
+                <input type="password" id="reg-pass" placeholder="Mínimo 3 caracteres">
+            </div>
+
+            <div class="form-group">
+                <label for="reg-name">Nombre completo:</label>
+                <input type="text" id="reg-name" placeholder="Ej: Juan Pérez Silva">
+            </div>
+            
+            <button class="btn-success" onclick="registrarNuevaCuenta()">Registrar Cuenta Ciudadana</button>
+        </div>
+    </div>
+
+    <div class="app-layout hidden" id="app-box">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>TransRegio</h3>
+                <span id="badge-rol" class="badge">Rol</span>
+            </div>
+            <div class="user-profile">
+                <div class="avatar">👤</div>
+                <div class="user-info">
+                    <p id="welcome-msg" class="user-name">Cargando...</p>
+                    <p class="user-status">● En Línea</p>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" id="nav-panel" class="active" onclick="cambiarVista('panel')">📊 Panel Principal</a>
+                <a href="#" id="nav-soporte" onclick="cambiarVista('soporte')">❓ Soporte Técnico</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn-danger" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2 id="titulo-pagina">Tablero de Control e Información Vial</h2>
+                <p id="current-date" class="date-txt"></p>
+            </header>
+            
+            <div id="workspace-panel" class="dashboard-grid"></div>
+
+            <div id="workspace-soporte" class="dashboard-grid hidden">
+                <div class="modulo-card">
+                    <h3>📞 Línea Telefónica Corporativa</h3>
+                    <p class="subtitle">Línea de soporte directo de la central reguladora de transportes.</p>
+                    <div class="soporte-contacto-box">
+                        <h4>Central Telefónica TransRegio:</h4>
+                        <strong style="font-size: 1.2rem;">+56 2 2765 4000</strong>
+                        <p style="font-size:0.8rem; margin-top:5px; color:#475569;">Horario: 24 horas continuas para incidencias operativas del sistema urbano.</p>
+                    </div>
+                </div>
+
+                <div class="modulo-card">
+                    <h3>✉️ Mensajería Directa</h3>
+                    <p class="subtitle">Reporta fallas técnicas de telemetría, errores GPS o desfases del mapa.</p>
+                    <div class="form-group">
+                        <label>Categoría del Incidente:</label>
+                        <select id="soporte-categoria">
+                            <option value="fallo_gps">Error en la telemetría GPS o Trazado</option>
+                            <option value="bug_interfaz">Falla visual / Botón no responde</option>
+                            <option value="reporte_datos">Desfase de minutos en panel de buses</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Detalle del Ticket:</label>
+                        <textarea id="soporte-mensaje-txt" rows="4" placeholder="Describe el problema técnico..."></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="procesarTicketSoportePlataforma()">Enviar Mensaje Directo</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
